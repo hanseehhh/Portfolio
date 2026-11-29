@@ -75,7 +75,7 @@ export function Footer() {
 
   return (
     <footer
-      className="rounded-t-[2.5rem] border border-b-0 border-zinc-200 bg-white px-4 pt-14 sm:px-8 lg:px-16"
+      className="relative z-10 rounded-t-[2.5rem] border border-b-0 border-zinc-200 bg-white px-4 pt-14 sm:px-8 lg:px-16"
       style={{ fontFamily: HELVETICA }}
     >
       <div className="mx-auto w-full max-w-[1400px]">

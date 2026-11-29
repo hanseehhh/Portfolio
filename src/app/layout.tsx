@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { SplashCursor } from "@/components/ui";
+import { Backdrop, SplashCursor } from "@/components/ui";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,9 +42,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-zinc-900`}
       >
+        {/* Backdrop is fixed at z-0; everything after it is lifted to z-10
+            so the layers never paint over the content. */}
+        <Backdrop />
         <SplashCursor />
         <Navbar />
-        <main>{children}</main>
+        <main className="relative z-10">{children}</main>
         <Footer />
       </body>
     </html>

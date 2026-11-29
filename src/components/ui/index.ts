@@ -1,8 +1,10 @@
 export { AnimatedText } from "./AnimatedText";
+export { Backdrop } from "./Backdrop";
 export { BlurText } from "./BlurText";
 export { default as Folder } from "./Folder";
 export { default as Lanyard } from "./Lanyard";
 export { MagneticButton } from "./MagneticButton";
+export { Marquee } from "./Marquee";
 export { ScrollReveal } from "./ScrollReveal";
 export { SectionDivider } from "./SectionDivider";
 export { SplashCursor } from "./SplashCursor";

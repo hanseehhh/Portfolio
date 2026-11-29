@@ -1,4 +1,4 @@
-import { Hero, About, Services, Projects, Contact } from "@/components/sections";
+import { Hero, About, Services, Projects, Contributions, Contact } from "@/components/sections";
 import { SectionDivider } from "@/components/ui";
 
 export default function Home() {
@@ -8,6 +8,7 @@ export default function Home() {
       <About />
       <SectionDivider />
       <Services />
+      <Contributions />
       <SectionDivider />
       <Projects />
       <SectionDivider />

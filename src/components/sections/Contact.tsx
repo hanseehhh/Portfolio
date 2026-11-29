@@ -1,7 +1,14 @@
 'use client';
 
-import Image from "next/image";
-import { Folder, ScrollReveal } from "@/components/ui";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { Lanyard, ScrollReveal } from "@/components/ui";
+
+// Client-only: Folder resolves `color` through a <canvas>, which silently
+// falls back to its default blue when `document` is undefined. Server
+// rendering baked that fallback into the static HTML and hydration did not
+// correct the inline style, so the folder shipped blue in production.
+const Folder = dynamic(() => import("@/components/ui/Folder"), { ssr: false });
 
 const HELVETICA = "Helvetica, 'Helvetica Neue', Arial, sans-serif";
 
@@ -55,6 +62,24 @@ const CONTACT_LINKS = [
 ];
 
 export function Contact() {
+  // Controlled so the folder can animate open instead of mounting already
+  // open. Driven by visibility: firing on mount would play the animation far
+  // above the fold, where nobody sees it.
+  const [folderOpen, setFolderOpen] = useState(false);
+  const folderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = folderRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setFolderOpen(entry.isIntersecting),
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="contact" className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 py-16 sm:px-8 lg:px-16">
       <div className="mx-auto w-full max-w-6xl">
@@ -87,9 +112,9 @@ export function Contact() {
           </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center">
           <ScrollReveal direction="left">
-            <div className="flex min-h-[320px] flex-col items-center justify-center gap-4">
+            <div ref={folderRef} className="flex min-h-[320px] flex-col items-center justify-center gap-4">
               {/* Scaled per breakpoint: the opened spread is ~550px wide, which
                   overruns a phone screen and the narrower half-column at lg.
                   A transform keeps the component's own geometry untouched. */}
@@ -99,6 +124,8 @@ export function Contact() {
                   nothing here is the only route to them. */}
               <Folder
                 label="Connect Here"
+                open={folderOpen}
+                onOpenChange={setFolderOpen}
                 theme="light"
                 color="#18181b"
                 paperColor="#ffffff"
@@ -144,17 +171,18 @@ export function Contact() {
           </ScrollReveal>
 
           <ScrollReveal direction="right">
-            <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-sm">
-                <Image
-                  src="/me/photo_2.jpeg"
-                  alt="Hans Thobie Sachio"
-                  fill
-                  sizes="(max-width: 1024px) 384px, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-2xl border border-zinc-200" />
+            {/* Lanyard renders into a canvas sized to its parent, so the
+                height has to be explicit — w-full/h-full would collapse. */}
+            <div className="relative mx-auto h-[460px] w-full max-w-sm sm:h-[560px] sm:max-w-none lg:h-[660px]">
+              <Lanyard
+                frontImage="/me/photo_2.jpeg"
+                cardColor="#ffffff"
+                strapColor="#18181b"
+                metal="silver"
+                finish="glossy"
+                anchor="center"
+                size={0.6}
+              />
             </div>
           </ScrollReveal>
         </div>

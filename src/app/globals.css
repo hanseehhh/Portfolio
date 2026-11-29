@@ -24,21 +24,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* A classic scrollbar reserves layout width on the right only, which left the
+   footer flush with the left edge but 4px short of the right. Hidden, the page
+   spans the full viewport and both edges match. Scroll position is still shown
+   by the progress bar in the navbar. */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 ::-webkit-scrollbar {
-  width: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 2px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
+  width: 0;
+  height: 0;
 }
 
 ::selection {

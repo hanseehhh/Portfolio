@@ -151,18 +151,21 @@ export function Footer() {
 
       </div>
 
-      {/* Oversized wordmark, solid black and fading out at the bottom */}
-      <div className="relative -mx-4 mt-12 h-[32vh] overflow-hidden sm:-mx-8 lg:-mx-16">
+      {/* Oversized wordmark, deliberately cropped.
+          The logo is 1706x265. Locking the box to 1706x238 makes it 90% of the
+          glyph height, so the bottom tenth is cut off by the page edge. Using
+          an aspect ratio rather than a fixed height keeps that 10% exact at
+          every width. */}
+      <div className="relative -mx-4 mt-12 aspect-[1706/238] overflow-hidden sm:-mx-8 lg:-mx-16">
         <Image
           src="/icon/logo_black.png"
           alt=""
           aria-hidden
           width={1706}
           height={265}
-          className="h-auto w-full"
+          className="absolute inset-x-0 top-0 h-auto w-full"
           priority={false}
         />
-        <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-b from-transparent to-white" />
       </div>
     </footer>
   );

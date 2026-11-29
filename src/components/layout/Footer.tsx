@@ -75,11 +75,14 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t border-zinc-200 bg-white px-4 pt-14 sm:px-8 lg:px-16"
+      className="rounded-t-[2.5rem] border border-b-0 border-zinc-200 bg-white px-4 pt-14 sm:px-8 lg:px-16"
       style={{ fontFamily: HELVETICA }}
     >
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:gap-16">
+        {/* One flat grid so all four columns share the same width. Nesting the
+            link columns inside a single track made them narrower than the
+            identity column. */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
           {/* Identity */}
           <div className="flex flex-col items-start gap-5">
             <Image
@@ -90,7 +93,7 @@ export function Footer() {
               className="object-contain"
             />
 
-            <p className="max-w-xs text-sm leading-relaxed text-zinc-500">
+            <p className="text-sm leading-relaxed text-zinc-500">
               Information Technology student building products that are functional,
               emotionally engaging, and visually compelling.
             </p>
@@ -110,43 +113,40 @@ export function Footer() {
               ))}
             </div>
 
-            <div className="flex flex-col gap-1 text-xs text-zinc-400">
-              <p>© {year} Hans Thobie Sachio. All rights reserved.</p>
-              <p>Work Hard Pray Hard</p>
-            </div>
+            <p className="text-xs text-zinc-400">
+              © {year} Hans Thobie Sachio. All rights reserved.
+            </p>
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            {columns.map(({ heading, links }) => (
-              <div key={heading} className="flex flex-col gap-4">
-                <h3 className="text-sm font-semibold text-zinc-900">{heading}</h3>
-                <ul className="flex flex-col gap-3">
-                  {links.map(({ label, href }) => (
-                    <li key={`${heading}-${label}`}>
-                      {href.startsWith("http") ? (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
-                        >
-                          {label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={href}
-                          className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
-                        >
-                          {label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {columns.map(({ heading, links }) => (
+            <div key={heading} className="flex flex-col gap-4">
+              <h3 className="text-sm font-semibold text-zinc-900">{heading}</h3>
+              <ul className="flex flex-col gap-3">
+                {links.map(({ label, href }) => (
+                  <li key={`${heading}-${label}`}>
+                    {href.startsWith("http") ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+                      >
+                        {label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
       </div>

@@ -88,15 +88,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           {project.description}
         </p>
 
+        {/* Stays a span: the whole card is already a Link, and nesting an
+            anchor or button inside one is invalid and breaks clicking. */}
         <span
-          className="mt-auto flex w-fit items-center gap-1.5 text-xs font-semibold text-zinc-900 transition-all group-hover:gap-2.5"
+          className="mt-auto inline-flex w-fit items-center justify-center rounded-full bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 group-hover:bg-zinc-700"
           style={{ fontFamily: HELVETICA }}
         >
           Read More
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
         </span>
       </div>
       </Link>

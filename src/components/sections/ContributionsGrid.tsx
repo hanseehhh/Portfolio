@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { GITHUB_USERNAME, levelFor, type ContributionDay } from "@/lib/github";
 
 /** GitHub's own dark-theme palette, so the grid reads the way it does on GitHub. */
@@ -12,17 +12,6 @@ const MONTHS = [
 ];
 
 const EASE = [0.25, 0.46, 0.45, 0.94] as [number, number, number, number];
-
-// Columns wipe in left to right, one week after another.
-const gridVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.012 } },
-};
-
-const columnVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
-};
 
 /**
  * Label the first week column of each month.
@@ -95,19 +84,18 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
               ))}
             </div>
 
-            {/* One column per week. Staggering by column keeps this to 53
-                animated nodes instead of 365 — same effect, far cheaper. */}
-            <motion.div
-              className="flex gap-[3px]"
-              variants={gridVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, margin: "-60px" }}
-            >
+            {/* One column per week, wiping in left to right. The delay is set
+                per column rather than with staggerChildren: nested inside the
+                panel's own motion component the variant tree does not
+                propagate, so the children never leave their initial state. */}
+            <div className="flex gap-[3px]">
               {weeks.map((week, i) => (
                 <motion.div
                   key={i}
-                  variants={columnVariants}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, margin: "-60px" }}
+                  transition={{ duration: 0.35, ease: EASE, delay: i * 0.012 }}
                   className="flex shrink-0 flex-col gap-[3px]"
                 >
                   {week.map(({ date, count }) => (
@@ -120,7 +108,7 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
                   ))}
                 </motion.div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
 

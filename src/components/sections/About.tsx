@@ -102,7 +102,14 @@ export function About() {
                   filter: "drop-shadow(0px 12px 40px rgba(235, 228, 215, 0.95))",
                 }}
               >
-                <Image src="/me/photo_1.jpeg" alt="Hans Thobie Sachio" fill className="object-cover" priority />
+                <Image
+                  src="/me/photo_1.jpeg"
+                  alt="Hans Thobie Sachio"
+                  fill
+                  sizes="(max-width: 1024px) 288px, 320px"
+                  className="object-cover"
+                  priority
+                />
               </div>
             </ScrollReveal>
 

@@ -83,7 +83,7 @@ export function Navbar() {
           src="/icon/logo_black.png"
           alt="hans.dev"
           width={140}
-          height={56}
+          height={22}
           className="object-contain"
           priority
         />

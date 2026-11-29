@@ -40,6 +40,20 @@ export const PROJECTS: Project[] = [
     ],
     features: [],
   },
+  {
+    slug: "waytorinjani",
+    title: "WayToRinjani",
+    description:
+      "Short description of what this project does and what problem it solves.",
+    tech: [],
+    // No screenshots yet — the card falls back to a placeholder and the
+    // detail page simply omits the Screens section.
+    featured: true,
+    overview: [
+      "Tulis di sini penjelasan panjang tentang WayToRinjani — latar belakang, masalah yang diselesaikan, dan bagaimana aplikasinya bekerja.",
+    ],
+    features: [],
+  },
 ];
 
 export const getProject = (slug: string) =>

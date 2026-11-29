@@ -108,12 +108,14 @@ const SERVICES = [
   },
 ];
 
+// width/height must match each file's real aspect ratio, otherwise Tailwind's
+// `img { height: auto }` renders a different height than declared and next/image warns.
 const TOOLS = [
-  { label: "Figma",       src: "/tools/figma.png",     size: 22 },
-  { label: "Adobe Illus", src: "/tools/adobeislu.png", size: 32 },
-  { label: "Canva",       src: "/tools/canva.png",     size: 32 },
-  { label: "VSCode",      src: "/tools/vsc.png",       size: 32 },
-  { label: "GitHub",      src: "/tools/github.png",    size: 32 },
+  { label: "Figma",       src: "/tools/figma.png",     width: 22, height: 33 },
+  { label: "Adobe Illus", src: "/tools/adobeislu.png", width: 32, height: 32 },
+  { label: "Canva",       src: "/tools/canva.png",     width: 32, height: 32 },
+  { label: "VSCode",      src: "/tools/vsc.png",       width: 32, height: 32 },
+  { label: "GitHub",      src: "/tools/github.png",    width: 32, height: 32 },
 ];
 
 const cardVariants = {
@@ -239,7 +241,7 @@ export function Services() {
                 Tools I Use
               </p>
               <div className="flex flex-wrap gap-4">
-                {TOOLS.map(({ label, src, size }, i) => (
+                {TOOLS.map(({ label, src, width, height }, i) => (
                   <motion.div
                     key={label}
                     initial={{ opacity: 0, y: 16 }}
@@ -254,7 +256,7 @@ export function Services() {
                     className="flex flex-col items-center gap-2"
                   >
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 shadow-sm transition-shadow hover:shadow-md">
-                      <Image src={src} alt={label} width={size} height={size} className="object-contain" />
+                      <Image src={src} alt={label} width={width} height={height} className="object-contain" />
                     </div>
                     <span
                       className="text-[10px] font-medium tracking-wide text-zinc-400"

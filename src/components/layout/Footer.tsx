@@ -20,8 +20,8 @@ export function Footer() {
         <Image
           src="/icon/logo_black.png"
           alt="Hans"
-          width={1920}
-          height={480}
+          width={1706}
+          height={265}
           className="w-full h-auto"
           priority={false}
         />

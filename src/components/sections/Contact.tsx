@@ -127,6 +127,7 @@ export function Contact() {
                   src="/me/photo_2.jpeg"
                   alt="Hans Thobie Sachio"
                   fill
+                  sizes="(max-width: 1024px) 384px, 50vw"
                   className="object-cover"
                 />
               </div>

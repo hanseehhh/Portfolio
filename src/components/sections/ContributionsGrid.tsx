@@ -59,12 +59,16 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
       transition={{ duration: 0.5, ease: EASE }}
       className="overflow-x-auto rounded-xl border border-zinc-800 bg-[#0d1117] p-5"
     >
-      <div className="flex w-fit flex-col gap-5">
+      {/* Columns are flex-1 so the calendar stretches to the panel's width
+          instead of sitting at a fixed 11px and leaving the panel half empty.
+          min-w on the wrapper keeps the squares from collapsing on narrow
+          screens — below that the panel scrolls horizontally instead. */}
+      <div className="flex w-full min-w-[780px] flex-col gap-5">
         <div className="flex flex-col gap-2">
-          {/* Month ruler */}
+          {/* Month ruler — same flex-1 tracks, so labels stay over their week */}
           <div className="flex gap-[3px] pl-8">
             {labels.map((label, i) => (
-              <div key={i} className="relative h-3 w-[11px] shrink-0">
+              <div key={i} className="relative h-3 flex-1">
                 {label && (
                   <span className="absolute left-0 top-0 whitespace-nowrap text-[10px] text-zinc-500">
                     {label}
@@ -75,10 +79,14 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
           </div>
 
           <div className="flex gap-[3px]">
-            {/* Weekday ruler — alternating rows, like GitHub */}
+            {/* Weekday ruler — alternating rows, like GitHub. The cells are
+                flex-1 so they track the square height, which now varies. */}
             <div className="mr-1 flex w-7 shrink-0 flex-col gap-[3px]">
               {["", "Mon", "", "Wed", "", "Fri", ""].map((day, i) => (
-                <div key={i} className="h-[11px] text-[10px] leading-[11px] text-zinc-500">
+                <div
+                  key={i}
+                  className="flex flex-1 items-center text-[10px] text-zinc-500"
+                >
                   {day}
                 </div>
               ))}
@@ -88,7 +96,7 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
                 per column rather than with staggerChildren: nested inside the
                 panel's own motion component the variant tree does not
                 propagate, so the children never leave their initial state. */}
-            <div className="flex gap-[3px]">
+            <div className="flex flex-1 gap-[3px]">
               {weeks.map((week, i) => (
                 <motion.div
                   key={i}
@@ -96,13 +104,13 @@ export function ContributionsGrid({ weeks }: { weeks: ContributionDay[][] }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: false, margin: "-60px" }}
                   transition={{ duration: 0.35, ease: EASE, delay: i * 0.012 }}
-                  className="flex shrink-0 flex-col gap-[3px]"
+                  className="flex flex-1 flex-col gap-[3px]"
                 >
                   {week.map(({ date, count }) => (
                     <div
                       key={date}
                       title={`${count} contribution${count === 1 ? "" : "s"} on ${date}`}
-                      className="h-[11px] w-[11px] rounded-[2px] transition-transform duration-200 hover:scale-150"
+                      className="aspect-square w-full rounded-[2px] transition-transform duration-200 hover:scale-125"
                       style={{ backgroundColor: LEVEL_COLOR[levelFor(count, max)] }}
                     />
                   ))}

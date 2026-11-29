@@ -18,12 +18,13 @@ export async function Contributions() {
       className="px-4 pb-16 sm:px-8 lg:px-16"
       style={{ fontFamily: HELVETICA }}
     >
-      <div className="mx-auto w-full max-w-[1400px]">
-        {/* w-fit hugs the calendar so mx-auto can centre it; max-w-full keeps
-            that from overflowing on narrow screens, where the panel scrolls
-            internally instead. The heading stays OUTSIDE that scroller — put
+      {/* max-w-7xl, not 1400px: this has to line up with the Services block
+          directly above it, which uses max-w-7xl. */}
+      <div className="mx-auto w-full max-w-7xl">
+        {/* Full container width, so this lines up with the Services content
+            above it. The heading stays outside the panel's scroller — put
             inside it, it stretches to the calendar's width and scrolls away. */}
-        <div className="mx-auto w-fit max-w-full">
+        <div>
           <ScrollReveal>
             <div className="mb-5">
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">

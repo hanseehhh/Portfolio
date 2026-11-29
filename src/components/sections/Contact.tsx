@@ -1,8 +1,7 @@
 'use client';
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ScrollReveal } from "@/components/ui";
+import { Folder, ScrollReveal } from "@/components/ui";
 
 const HELVETICA = "Helvetica, 'Helvetica Neue', Arial, sans-serif";
 
@@ -90,33 +89,57 @@ export function Contact() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
           <ScrollReveal direction="left">
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-3">
-                {CONTACT_LINKS.map(({ label, value, href, icon }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ x: 4 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                    className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-sm">
-                      {icon}
-                    </span>
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400" style={{ fontFamily: HELVETICA }}>
-                        {label}
-                      </span>
-                      <span className="text-sm text-zinc-700" style={{ fontFamily: HELVETICA }}>
-                        {value}
+            <div className="flex min-h-[320px] flex-col items-center justify-center gap-4">
+              {/* Scaled per breakpoint: the opened spread is ~550px wide, which
+                  overruns a phone screen and the narrower half-column at lg.
+                  A transform keeps the component's own geometry untouched. */}
+              <div className="scale-[0.6] sm:scale-100 lg:scale-[0.8] xl:scale-100">
+              {/* Each paper is one contact; clicking it opens that profile.
+                  The same links also exist as plain anchors in the footer, so
+                  nothing here is the only route to them. */}
+              <Folder
+                label="Connect Here"
+                theme="light"
+                color="#18181b"
+                paperColor="#ffffff"
+                size={1.1}
+                items={CONTACT_LINKS.map(({ label, icon }) => ({
+                  // `content` replaces the component's default skeleton card,
+                  // so each paper is just the brand mark. Sizing off
+                  // --folder-scale keeps it in step with the `size` prop.
+                  content: (
+                    <div
+                      className="flex h-full w-full items-center justify-center text-zinc-800"
+                      title={label}
+                      aria-label={label}
+                    >
+                      <span
+                        className="block [&>svg]:h-full [&>svg]:w-full"
+                        style={{
+                          width: "calc(34px * var(--folder-scale))",
+                          height: "calc(34px * var(--folder-scale))",
+                        }}
+                      >
+                        {icon}
                       </span>
                     </div>
-                  </motion.a>
-                ))}
+                  ),
+                }))}
+                onItemClick={(_item, index) => {
+                  const href = CONTACT_LINKS[index]?.href;
+                  if (href && href !== "#") {
+                    window.open(href, "_blank", "noopener,noreferrer");
+                  }
+                }}
+              />
               </div>
 
+              <p
+                className="text-xs text-zinc-400"
+                style={{ fontFamily: HELVETICA }}
+              >
+                Click The Folder
+              </p>
             </div>
           </ScrollReveal>
 

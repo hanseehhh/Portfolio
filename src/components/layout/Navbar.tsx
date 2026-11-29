@@ -64,8 +64,12 @@ export function Navbar() {
 
   return (
     <>
+      {/* Scroll progress. `inset-x-0` matters: fixed + left-0 alone has no
+          width, so the bar measured 0px and scaleX had nothing to scale —
+          it was in the markup but never visible. */}
       <motion.div
-        className="fixed top-0 left-0 z-50 h-[2px] bg-zinc-900 origin-left"
+        aria-hidden
+        className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-zinc-900"
         style={{ scaleX: progress / 100 }}
       />
 

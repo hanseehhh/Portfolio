@@ -110,6 +110,13 @@ export function SplashCursor() {
     const canvas = canvasRef.current as HTMLCanvasElement;
     if (!canvas) return;
 
+    // A WebGL fluid simulation on a rAF loop is expensive, and on a touch
+    // screen there is no hovering cursor for it to follow — it only drains
+    // the battery. Skip it there, and whenever reduced motion is requested.
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (coarsePointer || reducedMotion) return;
+
     let isActive = true;
 
     const config = {
@@ -500,6 +507,8 @@ export function SplashCursor() {
 
     function loop() {
       if(!isActive) return;
+      // Nothing to show on a background tab; resume on visibilitychange.
+      if(document.hidden){ animIdRef.current=null; return; }
       const now=Date.now(), dt=Math.min((now-lastTime)/1000,0.016666);
       lastTime=now;
       colorTimer+=dt*config.COLOR_UPDATE_SPEED;
@@ -550,11 +559,20 @@ export function SplashCursor() {
     window.addEventListener("touchmove", onTouchMove, false);
     window.addEventListener("touchend", onTouchEnd);
 
+    // The loop bails out while the tab is hidden; restart it on return.
+    const onVisibility = () => {
+      if(document.hidden || !isActive || animIdRef.current) return;
+      lastTime = Date.now();
+      animIdRef.current = requestAnimationFrame(loop);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     loop();
 
     return () => {
       isActive=false;
       if(animIdRef.current) cancelAnimationFrame(animIdRef.current);
+      document.removeEventListener("visibilitychange",onVisibility);
       window.removeEventListener("mousedown",onMouseDown);
       window.removeEventListener("mousemove",onMouseMove);
       window.removeEventListener("touchstart",onTouchStart);

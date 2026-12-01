@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Lanyard, ScrollReveal } from "@/components/ui";
+import { ScrollReveal } from "@/components/ui";
 
 // Client-only: Folder resolves `color` through a <canvas>, which silently
 // falls back to its default blue when `document` is undefined. Server
 // rendering baked that fallback into the static HTML and hydration did not
 // correct the inline style, so the folder shipped blue in production.
 const Folder = dynamic(() => import("@/components/ui/Folder"), { ssr: false });
+
+type LanyardComponent = typeof import("@/components/ui/Lanyard")["default"];
 
 const HELVETICA = "Helvetica, 'Helvetica Neue', Arial, sans-serif";
 
@@ -67,6 +69,37 @@ export function Contact() {
   // above the fold, where nobody sees it.
   const [folderOpen, setFolderOpen] = useState(false);
   const folderRef = useRef<HTMLDivElement>(null);
+
+  // three.js is ~820KB, the heaviest thing on the site, for a decoration at the
+  // very bottom of the page. next/dynamic was not enough: Next preloads those
+  // chunks during hydration, so they still arrived on first paint. Importing
+  // by hand from inside the observer is what actually defers the download.
+  // `rootMargin` starts it a screen early so it is ready on arrival.
+  const [Lanyard, setLanyard] = useState<LanyardComponent | null>(null);
+  const lanyardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = lanyardRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        import("@/components/ui/Lanyard").then((mod) => {
+          if (!cancelled) setLanyard(() => mod.default);
+        });
+      },
+      { rootMargin: "100% 0px" }
+    );
+    observer.observe(el);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const el = folderRef.current;
@@ -173,7 +206,11 @@ export function Contact() {
           <ScrollReveal direction="right">
             {/* Lanyard renders into a canvas sized to its parent, so the
                 height has to be explicit — w-full/h-full would collapse. */}
-            <div className="relative mx-auto h-[460px] w-full max-w-sm sm:h-[560px] sm:max-w-none lg:h-[660px]">
+            <div
+              ref={lanyardRef}
+              className="relative mx-auto h-[460px] w-full max-w-sm sm:h-[560px] sm:max-w-none lg:h-[660px]"
+            >
+              {Lanyard && (
               <Lanyard
                 frontImage="/me/photo_2.jpeg"
                 cardColor="#ffffff"
@@ -183,6 +220,7 @@ export function Contact() {
                 anchor="center"
                 size={0.6}
               />
+              )}
             </div>
           </ScrollReveal>
         </div>

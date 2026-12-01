@@ -45,23 +45,25 @@ html {
 
 /* ---------------------------------------------------------------- backdrop */
 
+/* Translate only. Scaling a layer this large forces the browser to
+   re-rasterise it every frame; a pure translate stays on the compositor. */
 @keyframes backdrop-drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(6%, -4%, 0) scale(1.12);
+    transform: translate3d(7%, -5%, 0);
   }
 }
 
 @keyframes backdrop-drift-alt {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1.08);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-7%, 5%, 0) scale(1);
+    transform: translate3d(-8%, 6%, 0);
   }
 }
 

@@ -118,14 +118,23 @@ export function SplashCursor() {
     if (coarsePointer || reducedMotion) return;
 
     let isActive = true;
+    let lastActivity = Date.now();
+
+    const wake = () => {
+      lastActivity = Date.now();
+      if(isActive && !document.hidden && !animIdRef.current){
+        lastTime = Date.now();
+        animIdRef.current = requestAnimationFrame(loop);
+      }
+    };
 
     const config = {
       SIM_RESOLUTION: 128,
-      DYE_RESOLUTION: 1440,
+      DYE_RESOLUTION: 768,
       DENSITY_DISSIPATION: 4,
       VELOCITY_DISSIPATION: 3,
       PRESSURE: 0.1,
-      PRESSURE_ITERATIONS: 20,
+      PRESSURE_ITERATIONS: 12,
       CURL: 6,
       SPLAT_RADIUS: 0.15,
       SPLAT_FORCE: 2500,
@@ -505,10 +514,15 @@ export function SplashCursor() {
       blit(null);
     }
 
+    const IDLE_MS = 1800;
+
     function loop() {
       if(!isActive) return;
       // Nothing to show on a background tab; resume on visibilitychange.
       if(document.hidden){ animIdRef.current=null; return; }
+      // Nothing to show when the pointer has been still long enough for the
+      // fluid to fade out either; resume on the next move.
+      if(Date.now()-lastActivity>IDLE_MS){ animIdRef.current=null; return; }
       const now=Date.now(), dt=Math.min((now-lastTime)/1000,0.016666);
       lastTime=now;
       colorTimer+=dt*config.COLOR_UPDATE_SPEED;
@@ -521,6 +535,7 @@ export function SplashCursor() {
     }
 
     function updateDown(p: PointerData, id: number, x: number, y: number) {
+      wake();
       p.id=id; p.down=true; p.moved=false;
       p.texcoordX=x/canvas.width; p.texcoordY=1-y/canvas.height;
       p.prevTexcoordX=p.texcoordX; p.prevTexcoordY=p.texcoordY;
@@ -530,6 +545,7 @@ export function SplashCursor() {
     const OFFSET_X = 0.06;
     const OFFSET_Y = 0.06;
     function updateMove(p: PointerData, x: number, y: number, color: {r:number;g:number;b:number}) {
+      wake();
       p.prevTexcoordX=p.texcoordX; p.prevTexcoordY=p.texcoordY;
       p.texcoordX=x/canvas.width + OFFSET_X; p.texcoordY=1-y/canvas.height - OFFSET_Y;
       const ar=canvas.width/canvas.height;
@@ -560,11 +576,7 @@ export function SplashCursor() {
     window.addEventListener("touchend", onTouchEnd);
 
     // The loop bails out while the tab is hidden; restart it on return.
-    const onVisibility = () => {
-      if(document.hidden || !isActive || animIdRef.current) return;
-      lastTime = Date.now();
-      animIdRef.current = requestAnimationFrame(loop);
-    };
+    const onVisibility = () => { if(!document.hidden) wake(); };
     document.addEventListener("visibilitychange", onVisibility);
 
     loop();

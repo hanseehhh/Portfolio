@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
       "/portfolio/untarx/screen-5.png",
       "/portfolio/untarx/screen-6.png",
       "/portfolio/untarx/screen-7.png",
-      "/portfolio/untarx/pixel-7a.png",
+      "/portfolio/untarx/pixel-7a.jpg",
     ],
     featured: true,
     year: "2026",
